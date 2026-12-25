@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "rondanet"
 version = "1.0.0"
 description = "Pusat kendali keamanan jaringan untuk Linux: memindai, memantau, dan mengaudit dengan tools asli."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "rondanet/web/fonts/LICENSE-*.txt"]
 requires-python = ">=3.10"
 dependencies = [
   "fastapi>=0.110",

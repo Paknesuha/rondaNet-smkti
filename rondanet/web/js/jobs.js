@@ -10,7 +10,7 @@ export async function jobs(ctx) {
     ctx.onleave(() => clearTimeout(t));
   }
   return h('div', {}, head('Tugas', 'Semua perintah yang pernah dijalankan, beserta hasilnya.'),
-    rows.length ? h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Tool', 'Target', 'Status', 'Temuan', 'Lama', 'Mulai'].map((x) => h('th', {}, x)))),
+    rows.length ? h('div', { class: 'scroll' }, h('table', { class: 'joblist' }, h('thead', {}, h('tr', {}, ['Tool', 'Target', 'Status', 'Temuan', 'Lama', 'Mulai'].map((x) => h('th', {}, x)))),
       h('tbody', {}, rows.map((j) => h('tr', {}, h('td', {}, h('a', { href: `#/jobs/${j.id}` }, j.title), j.schedule_id && h('span', { class: 'soft small' }, ' terjadwal')),
         h('td', {}, j.target || ''), h('td', {}, state(j.status)), h('td', {}, j.findings || ''), h('td', { class: 'nowrap' }, span(j.started, j.finished)), h('td', { class: 'nowrap' }, ago(j.created)))))))
       : h('p', { class: 'empty' }, 'Belum ada tugas. ', h('a', { href: '#/tools' }, 'Pilih tool'), ' untuk memulai.'));

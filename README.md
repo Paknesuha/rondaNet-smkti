@@ -114,4 +114,8 @@ Tool baru cukup ditambahkan sebagai satu entri `Tool(...)` di `rondanet/tools/`.
 perintah, instaler, dan jadwalnya mengikuti dari sana. Bila hasilnya perlu dibaca menjadi temuan,
 tambahkan pembacanya di `rondanet/parsers.py`.
 
-Font Barlow dan IBM Plex Mono disertakan di bawah SIL Open Font License.
+## Lisensi
+
+[MIT](LICENSE). Font Barlow dan IBM Plex Mono disertakan di bawah SIL Open Font License.
+
+[smktiannajiyah.sch.id](https://smktiannajiyah.sch.id)
