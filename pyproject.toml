@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jaganet"
+version = "1.0.0"
+description = "Pusat kendali keamanan jaringan untuk Linux: memindai, memantau, dan mengaudit dengan tools asli."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "jinja2>=3.1",
+  "psutil>=5.9",
+  "cryptography>=42",
+  "defusedxml>=0.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+jaganet = "jaganet.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["jaganet*"]
+
+[tool.setuptools.package-data]
+jaganet = ["web/**/*", "templates/*", "data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

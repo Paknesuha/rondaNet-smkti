@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk ke JagaNet</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script src="/static/js/theme.js"></script>
+</head>
+<body class="login">
+  <main>
+    <img src="/static/icon.svg" alt="" width="48" height="48">
+    <h1>Masuk ke JagaNet</h1>
+    <p>Buka tautan yang tampil di terminal saat JagaNet dijalankan. Tautannya bisa ditampilkan lagi
+      dengan perintah ini:</p>
+    <pre class="cmd">jaganet url</pre>
+    <form action="/login" method="get">
+      <label for="token">Atau tempel token di sini</label>
+      <div class="row"><input id="token" name="token" type="password" autocomplete="off" required>
+        <button class="primary">Masuk</button></div>
+    </form>
+  </main>
+</body>
+</html>
