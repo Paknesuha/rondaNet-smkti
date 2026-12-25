@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import csv
 import io
 import shlex
@@ -20,6 +21,10 @@ _env = Environment(loader=FileSystemLoader(Path(__file__).parent / "templates"),
 _env.filters["waktu"] = lambda s: (
     datetime.fromisoformat(s).astimezone().strftime("%d-%m-%Y %H:%M") if s else "")
 _env.filters["perintah"] = lambda c: shlex.join(c.get("argv", []))
+
+# Logo ditanam di dalam laporan supaya tetap tampil setelah berkasnya disimpan atau dikirim.
+_LOGO = "data:image/webp;base64," + base64.b64encode(
+    (Path(__file__).parent / "web" / "logo.webp").read_bytes()).decode()
 
 
 def collect(db: Database, job: int | None = None, host: str | None = None,
@@ -61,7 +66,7 @@ def as_html(data: dict, title: str) -> str:
     return _env.get_template("report.html").render(
         **data, title=title, counts=counts, labels=SEVERITY_LABELS, severities=SEVERITIES,
         statuses=STATUS_LABELS, made=datetime.now().strftime("%d-%m-%Y %H:%M"),
-        version=__version__)
+        version=__version__, logo=_LOGO)
 
 
 def as_csv(data: dict) -> str:

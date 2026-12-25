@@ -400,7 +400,7 @@ def create_app(data: Path, token: str, schedule: bool = True) -> FastAPI:
             raise HTTPException(422, "Format laporan tidak dikenal.")
         return HTMLResponse(report.as_html(data, title), headers={
             "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; "
-                                       "frame-ancestors 'none'"})
+                                       "img-src data:; frame-ancestors 'none'"})
 
     # --- jadwal --------------------------------------------------------------------------------
 

@@ -8,6 +8,8 @@
   * { box-sizing:border-box }
   body { font:15px/1.5 Barlow,"Segoe UI",system-ui,sans-serif; color:var(--ink); background:#fff;
          max-width:60rem; margin:0 auto; padding:2.5rem 1.5rem }
+  header { display:flex; flex-wrap:wrap; gap:1rem 1.25rem; align-items:center }
+  header div { flex:1 1 18rem }
   h1 { font-size:2rem; line-height:1.15; margin:0 0 .25rem }
   h2 { font-size:1.3rem; margin:2.5rem 0 .75rem }
   h3 { font-size:1.05rem; margin:0 }
@@ -29,9 +31,14 @@
   footer { margin-top:2.5rem; font-size:.9rem } footer a { color:#006778 }
   @media print { body { padding:0; max-width:none } pre { max-height:none } }
 </style>
+<header>
+<img src="{{ logo }}" alt="Logo RondaNet" width="96" height="96">
+<div>
 <h1>{{ title }}</h1>
 <p class="soft">Dibuat {{ made }} dengan RondaNet {{ version }}. Laporan ini memuat rincian keamanan;
   bagikan hanya kepada yang berwenang.</p>
+</div>
+</header>
 
 <ul class="sum">
 {%- for s in severities %}

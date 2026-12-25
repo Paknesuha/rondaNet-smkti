@@ -187,6 +187,7 @@ def test_report_escapes_network_text(db):
     data = report.collect(db)
     page = report.as_html(data, "Judul")
     assert page.count("https://smktiannajiyah.sch.id") == 1
+    assert page.count('src="data:image/webp;base64,') == 1
     assert "<script>" not in page and "&lt;script&gt;" in page and "nmap &#39;a b&#39;" in page
     assert ",'=cmd" in report.as_csv(data)
 
