@@ -1,5 +1,7 @@
 # RondaNet
 
+<img src="rondanet/web/logo.webp" alt="Logo RondaNet: robot putih biru yang tersenyum" width="180">
+
 Pusat kendali keamanan jaringan untuk Linux. RondaNet menjalankan tool asli yang juga dipakai di Kali
 Linux dari satu tampilan web, menjelaskan setiap bagian perintahnya, lalu mengubah hasilnya menjadi
 inventaris perangkat, daftar temuan, dan laporan.
