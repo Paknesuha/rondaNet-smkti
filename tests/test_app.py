@@ -186,6 +186,7 @@ def test_report_escapes_network_text(db):
         Finding("low", "<script>alert(1)</script>", "h", None, "=cmd|' /C calc'!A0")]))
     data = report.collect(db)
     page = report.as_html(data, "Judul")
+    assert page.count("https://smktiannajiyah.sch.id") == 1
     assert "<script>" not in page and "&lt;script&gt;" in page and "nmap &#39;a b&#39;" in page
     assert ",'=cmd" in report.as_csv(data)
 

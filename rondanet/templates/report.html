@@ -26,6 +26,7 @@
   table { border-collapse:collapse; width:100%; font-size:.93rem }
   th, td { text-align:left; vertical-align:top; padding:.45rem .8rem .45rem 0;
            border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+  footer { margin-top:2.5rem; font-size:.9rem } footer a { color:#006778 }
   @media print { body { padding:0; max-width:none } pre { max-height:none } }
 </style>
 <h1>{{ title }}</h1>
@@ -72,4 +73,6 @@
   <tr><td>{{ j.started|waktu }}</td><td>{{ j.title }}</td><td><code>{{ j.command|perintah }}</code></td></tr>
   {% endfor %}
 </table>
+
+<footer><a href="https://smktiannajiyah.sch.id" target="_blank" rel="noopener noreferrer">smktiannajiyah.sch.id</a></footer>
 </html>
