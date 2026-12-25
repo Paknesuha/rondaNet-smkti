@@ -16,12 +16,12 @@ EXTRA_PATHS = ["/usr/local/sbin", "/usr/sbin", "/sbin", "/usr/local/bin", "/usr/
 
 
 def data_dir() -> Path:
-    base = os.environ.get("JAGANET_DATA")
+    base = os.environ.get("RONDANET_DATA")
     if base:
         path = Path(base)
     else:
         xdg = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
-        path = Path(xdg) / "jaganet"
+        path = Path(xdg) / "rondanet"
     path.mkdir(parents=True, exist_ok=True)
     path.chmod(0o700)  # hasil pemindaian adalah data sensitif
     return path
@@ -83,7 +83,7 @@ def _line_buffer_env() -> dict[str, str]:
 
 def child_env(line_buffered: bool = False) -> dict[str, str]:
     """Lingkungan untuk tool yang dijalankan: seminimal mungkin, tanpa warna terminal."""
-    keep = ("HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TZ", "XDG_DATA_HOME", "JAGANET_DATA",
+    keep = ("HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TZ", "XDG_DATA_HOME", "RONDANET_DATA",
             "SSL_CERT_FILE", "PYTHONPATH", "VIRTUAL_ENV")
     env = {k: os.environ[k] for k in keep if k in os.environ}
     env.setdefault("LANG", "C.UTF-8")

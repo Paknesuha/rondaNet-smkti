@@ -1,5 +1,5 @@
 [Unit]
-Description=JagaNet, pusat kendali keamanan jaringan
+Description=RondaNet, pusat kendali keamanan jaringan
 After=network-online.target
 Wants=network-online.target
 

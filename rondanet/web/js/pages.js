@@ -157,7 +157,7 @@ export async function installer(ctx) {
     const { job } = await api('installer', { method: 'POST', body: { tools: chosen() } }); location.hash = `#/jobs/${job}`;
   }) });
   const chosen = () => [...boxes].filter(([, b]) => b.checked).map(([id]) => id);
-  const draw = () => { const n = chosen(); cmd.textContent = `jaganet install-tools --tools ${n.join(',') || '…'}`; run.textContent = `Pasang ${n.length} tool`; run.disabled = !n.length || !d.can_install; };
+  const draw = () => { const n = chosen(); cmd.textContent = `rondanet install-tools --tools ${n.join(',') || '…'}`; run.textContent = `Pasang ${n.length} tool`; run.disabled = !n.length || !d.can_install; };
   draw();
   return h('div', { class: 'stack' }, head('Instaler', d.manager ? `Tool dipasang dari repositori resmi distro lewat ${d.manager}.` : 'Pengelola paket distro ini tidak dikenal. Pasang tool secara manual.'),
     missing.length > 0 && h('div', { class: 'sheet tight' }, d.can_install ? h('div', {}, run) : h('p', {}, 'Pemasangan butuh hak root. Jalankan perintah ini di terminal, lalu muat ulang halaman ini.'), cmd, h('div', {}, copyButton(() => cmd.textContent, 'Salin perintah'))),

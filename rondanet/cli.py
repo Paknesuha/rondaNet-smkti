@@ -30,14 +30,14 @@ def elevate(args) -> int:
         print("Mode --raw butuh sudo dan setpriv (paket util-linux).", file=sys.stderr)
         return 1
     keep = [f"{k}={os.environ[k]}" for k in
-            ("HOME", "USER", "LANG", "XDG_DATA_HOME", "JAGANET_DATA", "PYTHONPATH", "DISPLAY",
+            ("HOME", "USER", "LANG", "XDG_DATA_HOME", "RONDANET_DATA", "PYTHONPATH", "DISPLAY",
              "WAYLAND_DISPLAY", "XAUTHORITY", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS")
             if k in os.environ]
     cmd = ["sudo", "setpriv", f"--reuid={os.getuid()}", f"--regid={os.getgid()}", "--init-groups",
            f"--inh-caps={CAPS}", f"--ambient-caps={CAPS}", "env", *keep,
-           f"PATH={config.search_path()}", sys.executable, "-m", "jaganet", "serve", "--port",
+           f"PATH={config.search_path()}", sys.executable, "-m", "rondanet", "serve", "--port",
            str(args.port)] + (["--open"] if args.open else [])
-    print("Meminta hak raw socket lewat sudo. JagaNet tetap berjalan sebagai pengguna Anda.",
+    print("Meminta hak raw socket lewat sudo. RondaNet tetap berjalan sebagai pengguna Anda.",
           flush=True)
     os.execvp("sudo", cmd)
 
@@ -54,7 +54,7 @@ def serve(args) -> int:
         try:
             probe.bind(("127.0.0.1", args.port))
         except OSError:
-            print(f"Port {args.port} sedang dipakai. Coba: jaganet serve --port {args.port + 1}",
+            print(f"Port {args.port} sedang dipakai. Coba: rondanet serve --port {args.port + 1}",
                   file=sys.stderr)
             return 1
     token = secrets.token_urlsafe(32)
@@ -63,7 +63,7 @@ def serve(args) -> int:
         fh.write(f"{args.port} {token}")
     url = link(args.port, token)
     raw = config.is_root() or config.has_raw_net()
-    print(f"\nJagaNet {__version__}\n\n  Buka:  {url}\n\n"
+    print(f"\nRondaNet {__version__}\n\n  Buka:  {url}\n\n"
           f"  Raw socket: {'aktif' if raw else 'mati (jalankan dengan --raw untuk SYN scan, arp-scan, dan rekaman paket)'}\n"
           "  Hentikan dengan Ctrl+C\n", flush=True)
     if config.is_root():
@@ -80,7 +80,7 @@ def show_url(_) -> int:
     try:
         port, token = token_path().read_text().split()
     except (OSError, ValueError):
-        print("JagaNet belum pernah dijalankan. Mulai dengan: jaganet serve", file=sys.stderr)
+        print("RondaNet belum pernah dijalankan. Mulai dengan: rondanet serve", file=sys.stderr)
         return 1
     print(link(int(port), token))
     return 0
@@ -108,7 +108,7 @@ def install_tools(args) -> int:
 def doctor(_) -> int:
     from .runner import find_binary
 
-    print(f"JagaNet {__version__}, Python {sys.version.split()[0]}")
+    print(f"RondaNet {__version__}, Python {sys.version.split()[0]}")
     print(f"Data        {config.data_dir()}")
     print(f"Paket       {installer.manager() or 'pengelola paket tidak dikenal'}")
     print(f"Raw socket  {'aktif' if config.is_root() or config.has_raw_net() else 'mati'}")
@@ -126,7 +126,7 @@ def doctor(_) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="jaganet",
+    ap = argparse.ArgumentParser(prog="rondanet",
                                  description="Pusat kendali keamanan jaringan untuk Linux.")
     ap.add_argument("--version", action="version", version=__version__)
     sub = ap.add_subparsers(dest="cmd")

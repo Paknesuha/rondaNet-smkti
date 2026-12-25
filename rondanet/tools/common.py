@@ -30,6 +30,6 @@ def target_param(help: str, label: str = "Target") -> Param:
 
 def builtin(module: str, c: Context) -> Command:
     cmd = Command()
-    cmd.add(sys.executable, "-m", f"jaganet.builtin.{module}", why="Modul bawaan JagaNet")
+    cmd.add(sys.executable, "-m", f"rondanet.builtin.{module}", why="Modul bawaan RondaNet")
     cmd.add("--out", c.file("findings.json"), why="Simpan temuan untuk dibaca aplikasi")
     return cmd

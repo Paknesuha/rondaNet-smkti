@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from jaganet.toolspec import Context, ParamError, clean_ports, validate
-from jaganet.tools import CATEGORIES, GROUPS, TOOLS
+from rondanet.toolspec import Context, ParamError, clean_ports, validate
+from rondanet.tools import CATEGORIES, GROUPS, TOOLS
 
 SAMPLE = {"ip": "10.0.0.5", "cidr": "10.0.0.0/24", "domain": "contoh.id",
           "url": "https://contoh.id/item?id=1"}
@@ -91,7 +91,7 @@ def test_nmap_needs():
 
 
 def test_wordlists_are_bundled():
-    data = Path(__file__).parent.parent / "jaganet" / "data"
+    data = Path(__file__).parent.parent / "rondanet" / "data"
     for name in ("web-paths.txt", "subdomains.txt"):
         words = (data / name).read_text().split()
         assert len(words) > 90 and len(words) == len(set(words))

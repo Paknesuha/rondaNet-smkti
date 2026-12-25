@@ -1,4 +1,4 @@
-"""Pemasang tool. Katalog di jaganet/tools adalah satu-satunya sumber nama paket."""
+"""Pemasang tool. Katalog di rondanet/tools adalah satu-satunya sumber nama paket."""
 
 from __future__ import annotations
 
@@ -83,10 +83,10 @@ def _run(cmd: list[str], interactive: bool) -> int:
 def install(ids: list[str], interactive: bool = True, dry_run: bool = False) -> int:
     pm = manager()
     if pm is None:
-        print("Pengelola paket tidak dikenal. JagaNet mendukung apt, dnf, dan pacman.")
+        print("Pengelola paket tidak dikenal. RondaNet mendukung apt, dnf, dan pacman.")
         return 2
     if not dry_run and not config.is_root() and not interactive and not config.can_sudo_silently():
-        print("Pemasangan butuh hak root. Jalankan di terminal:\n  jaganet install-tools --tools "
+        print("Pemasangan butuh hak root. Jalankan di terminal:\n  rondanet install-tools --tools "
               + ",".join(ids))
         return 1
     spec = MANAGERS[pm]

@@ -1,4 +1,4 @@
-"""Pertahanan: memeriksa mesin tempat JagaNet berjalan. Tidak ada yang diubah."""
+"""Pertahanan: memeriksa mesin tempat RondaNet berjalan. Tidak ada yang diubah."""
 
 from __future__ import annotations
 

@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "jaganet"
+name = "rondanet"
 version = "1.0.0"
 description = "Pusat kendali keamanan jaringan untuk Linux: memindai, memantau, dan mengaudit dengan tools asli."
 readme = "README.md"
@@ -21,13 +21,13 @@ dependencies = [
 dev = ["pytest>=8", "httpx>=0.27"]
 
 [project.scripts]
-jaganet = "jaganet.cli:main"
+rondanet = "rondanet.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["jaganet*"]
+include = ["rondanet*"]
 
 [tool.setuptools.package-data]
-jaganet = ["web/**/*", "templates/*", "data/*"]
+rondanet = ["web/**/*", "templates/*", "data/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

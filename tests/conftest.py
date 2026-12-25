@@ -3,7 +3,7 @@ import time
 import pytest
 from fastapi.testclient import TestClient
 
-from jaganet.server import create_app
+from rondanet.server import create_app
 
 TOKEN = "token-uji"
 
@@ -11,7 +11,7 @@ TOKEN = "token-uji"
 @pytest.fixture
 def client(tmp_path):
     app = create_app(tmp_path, TOKEN, schedule=False)
-    with TestClient(app, base_url="http://127.0.0.1:8899", headers={"X-JagaNet": "1"}) as c:
+    with TestClient(app, base_url="http://127.0.0.1:8899", headers={"X-RondaNet": "1"}) as c:
         c.get("/login", params={"token": TOKEN})
         yield c
 

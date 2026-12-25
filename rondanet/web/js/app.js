@@ -50,7 +50,7 @@ export async function route() {
     main.replaceChildren(h('div', { class: 'note stop' }, h('h2', {}, 'Halaman ini gagal dimuat'), h('p', {}, e.message),
       h('button', { onclick: route }, 'Muat ulang')));
   }
-  document.title = `${main.querySelector('h1')?.textContent || page[1]} | JagaNet`;
+  document.title = `${main.querySelector('h1')?.textContent || page[1]} | RondaNet`;
   if (mine > 1 && !ctx.query.has('diam')) { main.focus({ preventScroll: true }); scrollTo(0, 0); }
 }
 
@@ -61,7 +61,7 @@ const paintTheme = () => { themeButton.textContent = document.documentElement.da
 themeButton.onclick = () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('jaganet-theme', next); } catch { /* penyimpanan dimatikan */ }
+  try { localStorage.setItem('rondanet-theme', next); } catch { /* penyimpanan dimatikan */ }
   paintTheme();
 };
 paintTheme();

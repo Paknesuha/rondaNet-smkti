@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from jaganet.scope import ScopeError, covers, is_expired, normalise_scope, parse_target
+from rondanet.scope import ScopeError, covers, is_expired, normalise_scope, parse_target
 
 
 @pytest.mark.parametrize("text,kind,value", [

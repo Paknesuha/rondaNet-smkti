@@ -28,7 +28,7 @@ from .toolspec import ParamError
 from .tools import CATEGORIES, GROUPS, TOOLS
 
 WEB = Path(__file__).parent / "web"
-COOKIE = "jaganet_session"
+COOKIE = "rondanet_session"
 MAX_UPLOAD = 200 * 1024 * 1024
 PCAP_MAGIC = (b"\xd4\xc3\xb2\xa1", b"\xa1\xb2\xc3\xd4", b"\x4d\x3c\xb2\xa1", b"\xa1\xb2\x3c\x4d",
               b"\x0a\x0d\x0d\x0a")
@@ -66,7 +66,7 @@ class Guard:
             await JSONResponse({"detail": text}, code)(scope, receive, guarded_send)
 
         if request.url.hostname not in ("127.0.0.1", "localhost", "::1"):
-            return await refuse(403, "JagaNet hanya melayani alamat lokal.")
+            return await refuse(403, "RondaNet hanya melayani alamat lokal.")
         public = path == "/login" or path.startswith("/static/")
         if not public:
             if not hmac.compare_digest(request.cookies.get(COOKIE, "").encode(),
@@ -75,7 +75,7 @@ class Guard:
                     return await RedirectResponse("/login", 303)(scope, receive, guarded_send)
                 return await refuse(401, "Sesi berakhir. Buka kembali tautan dari terminal.")
             if scope["method"] not in ("GET", "HEAD") and \
-                    request.headers.get("x-jaganet") != "1":
+                    request.headers.get("x-rondanet") != "1":
                 return await refuse(403, "Permintaan ditolak.")
         await self.app(scope, receive, guarded_send)
 
@@ -125,7 +125,7 @@ class UtilBody(BaseModel):
 def create_app(data: Path, token: str, schedule: bool = True) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        app.state.db = db = Database(data / "jaganet.db")
+        app.state.db = db = Database(data / "rondanet.db")
         app.state.runner = runner = Runner(db, data)
         app.state.stopping = False
         task = asyncio.create_task(scheduler.loop(db, runner)) if schedule else None
@@ -136,7 +136,7 @@ def create_app(data: Path, token: str, schedule: bool = True) -> FastAPI:
         await runner.shutdown()
         db.close()
 
-    app = FastAPI(title="JagaNet", version=__version__, lifespan=lifespan, docs_url=None,
+    app = FastAPI(title="RondaNet", version=__version__, lifespan=lifespan, docs_url=None,
                   redoc_url=None, openapi_url=None)
     app.add_middleware(Guard, token=token)
     app.mount("/static", StaticFiles(directory=WEB), name="static")
@@ -296,7 +296,7 @@ def create_app(data: Path, token: str, schedule: bool = True) -> FastAPI:
                       and not p.is_symlink()), None)
         if match is None:
             raise HTTPException(404, "Berkas tidak ditemukan.")
-        return FileResponse(match, filename=f"jaganet-{job_id}-{name}",
+        return FileResponse(match, filename=f"rondanet-{job_id}-{name}",
                             media_type="application/octet-stream")
 
     @app.post("/api/jobs/{job_id}/cancel")
@@ -389,7 +389,7 @@ def create_app(data: Path, token: str, schedule: bool = True) -> FastAPI:
     def make_report(format: str = "html", job: int | None = None, host: str | None = None,
                     status: str = "open"):
         data = report.collect(db(), job, host, None if status == "all" else status)
-        stem = f"laporan-jaganet-{date.today().isoformat()}" + (f"-tugas-{job}" if job else "")
+        stem = f"laporan-rondanet-{date.today().isoformat()}" + (f"-tugas-{job}" if job else "")
         title = "Laporan keamanan jaringan" + (f": {host}" if host else "")
         attach = {"Content-Disposition": f'attachment; filename="{stem}.{format}"'}
         if format == "csv":

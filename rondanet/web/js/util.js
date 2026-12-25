@@ -25,11 +25,11 @@ export async function api(path, { method = 'GET', body, raw } = {}) {
   try {
     res = await fetch(`/api/${path}`, {
       method,
-      headers: { 'X-JagaNet': '1', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      headers: { 'X-RondaNet': '1', ...(body ? { 'Content-Type': 'application/json' } : {}) },
       body: raw ?? (body ? JSON.stringify(body) : undefined),
     });
   } catch {
-    throw new Error('JagaNet tidak menjawab. Pastikan prosesnya masih berjalan di terminal.');
+    throw new Error('RondaNet tidak menjawab. Pastikan prosesnya masih berjalan di terminal.');
   }
   if (res.status === 401) { location.href = '/login'; throw new Error('Sesi berakhir.'); }
   const data = await res.json().catch(() => ({}));

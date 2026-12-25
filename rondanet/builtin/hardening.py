@@ -53,7 +53,7 @@ def check_sysctl(root: Path = Path("/proc/sys")) -> list[Check]:
             out.append(Check("Kernel", title, None, detail=key))
             continue
         out.append(Check("Kernel", title, value in good, sev, f"{key} = {value}",
-                         f"Tulis “{key} = {good[0]}” di /etc/sysctl.d/99-jaganet.conf lalu "
+                         f"Tulis “{key} = {good[0]}” di /etc/sysctl.d/99-rondanet.conf lalu "
                          "jalankan sysctl --system."))
     return out
 

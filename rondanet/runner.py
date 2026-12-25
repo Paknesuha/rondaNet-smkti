@@ -22,7 +22,7 @@ from .scope import ScopeError, Target, require_scope
 from .toolspec import Command, Context, ParamError, Tool, validate
 from .tools import TOOLS
 
-log = logging.getLogger("jaganet")
+log = logging.getLogger("rondanet")
 
 MAX_OUTPUT = 8 * 1024 * 1024
 ANSI = re.compile(rb"\x1b\[[0-9;?]*[A-Za-z]")
@@ -102,8 +102,8 @@ class Runner:
         if need and not config.is_root() and not (need == "raw" and config.has_raw_net()):
             use_sudo = self._can_sudo()
             if not use_sudo and blocker is None:
-                blocker = ("Perlu hak raw socket. Tutup JagaNet, lalu jalankan lagi dengan: "
-                           "jaganet serve --raw" if need == "raw" else
+                blocker = ("Perlu hak raw socket. Tutup RondaNet, lalu jalankan lagi dengan: "
+                           "rondanet serve --raw" if need == "raw" else
                            "Perlu hak root. Jalankan perintah ini sendiri di terminal: "
                            f"sudo {command.text}")
         return Prepared(tool, params, target, command, ctx, use_sudo, blocker)
@@ -128,7 +128,7 @@ class Runner:
         return job_id
 
     def submit_install(self, tools: list[str]) -> int:
-        argv = [sys.executable, "-m", "jaganet", "install-tools", "--yes", "--non-interactive",
+        argv = [sys.executable, "-m", "rondanet", "install-tools", "--yes", "--non-interactive",
                 "--tools", ",".join(tools)]
         cmd = Command().add(*argv, why="Pasang paket lewat pengelola paket distro")
         job_id = self.db.insert("jobs", tool="installer", title="Instaler", target=None,

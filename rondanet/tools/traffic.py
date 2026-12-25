@@ -42,7 +42,7 @@ def _filter(c: Context) -> str:
 
 
 def tcpdump(c: Context) -> Command:
-    # Berkas ditulis oleh JagaNet lewat stdout. Profil AppArmor tcpdump di Ubuntu melarang
+    # Berkas ditulis oleh RondaNet lewat stdout. Profil AppArmor tcpdump di Ubuntu melarang
     # penulisan ke folder tersembunyi seperti ~/.local.
     cmd = Command(stdout_file="rekaman.pcap", ok_codes=(0, 124)).add(
         "timeout", "--signal=INT", c["seconds"], why="Berhenti setelah sekian detik")

@@ -10,7 +10,7 @@ from .db import Database
 from .runner import ACTIVE, BlockedError, Runner
 from .toolspec import ParamError
 
-log = logging.getLogger("jaganet")
+log = logging.getLogger("rondanet")
 
 
 def _iso(when: datetime) -> str:

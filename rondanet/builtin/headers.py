@@ -85,7 +85,7 @@ def fetch(url: str) -> tuple[int, str, list[tuple[str, str]]]:
         conn = http.client.HTTPConnection(parts.hostname, parts.port, timeout=15)
     try:
         path = (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
-        conn.request("GET", path, headers={"User-Agent": "Mozilla/5.0 JagaNet", "Accept": "*/*"})
+        conn.request("GET", path, headers={"User-Agent": "Mozilla/5.0 RondaNet", "Accept": "*/*"})
         res = conn.getresponse()
         return res.status, res.reason, res.getheaders()
     finally:

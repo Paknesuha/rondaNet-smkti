@@ -6,12 +6,12 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from fastapi.testclient import TestClient
 
-from jaganet import inventory, report, scheduler, utils
-from jaganet.db import Database, now
-from jaganet.results import Finding, HostSeen, Results, Service
-from jaganet.server import create_app
-from jaganet.toolspec import Command, Param, Tool
-from jaganet.tools import TOOLS
+from rondanet import inventory, report, scheduler, utils
+from rondanet.db import Database, now
+from rondanet.results import Finding, HostSeen, Results, Service
+from rondanet.server import create_app
+from rondanet.toolspec import Command, Param, Tool
+from rondanet.tools import TOOLS
 
 from .conftest import TOKEN
 
@@ -122,7 +122,7 @@ def test_missing_binary(client, fake):
 
 
 def test_stale_jobs_marked_after_restart(tmp_path):
-    db = Database(tmp_path / "jaganet.db")
+    db = Database(tmp_path / "rondanet.db")
     db.insert("jobs", tool="nmap", title="Nmap", params={}, command={}, status="running",
               created=now())
     db.close()

@@ -1,6 +1,6 @@
 import json
 
-from jaganet import parsers
+from rondanet import parsers
 
 NMAP = """<?xml version="1.0"?><!DOCTYPE nmaprun><nmaprun>
 <scaninfo type="connect" protocol="tcp" numservices="3" services="22-23,6379"/>

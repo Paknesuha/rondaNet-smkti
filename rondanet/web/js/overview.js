@@ -19,7 +19,7 @@ function firstSteps(o) {
   const step = (done, title, text, href, action) => h('li', { class: done ? 'past' : '' }, h('h3', {}, title), h('p', { class: 'soft' }, text),
     !done && h('p', {}, h('a', { class: 'button', href }, action)));
   return h('section', { class: 'sheet' }, h('ol', { class: 'steps' },
-    step(o.scopes, 'Daftarkan target yang boleh diuji', 'JagaNet menolak memindai alamat di luar daftar ini.', '#/scopes', 'Buka Target'),
+    step(o.scopes, 'Daftarkan target yang boleh diuji', 'RondaNet menolak memindai alamat di luar daftar ini.', '#/scopes', 'Buka Target'),
     step(o.tools.ready > o.tools.total * 0.6, 'Pasang tool', `${o.tools.ready} dari ${o.tools.total} tool siap dipakai.`, '#/installer', 'Buka Instaler'),
     step(o.hosts, 'Cari perangkat di jaringan', 'Pakai profil “Cari host” di Nmap, lalu lanjutkan ke profil “Layanan”.', '#/tools/nmap', 'Buka Nmap')));
 }
@@ -107,7 +107,7 @@ export async function overview(ctx) {
     h('div', { class: 'head' }, h('div', {}, h('h1', {}, title), h('p', {}, text)),
       o.scopes ? h('a', { class: 'button primary', href: '#/tools/nmap' }, 'Pindai jaringan') : null),
     (!o.scopes || !o.hosts) && firstSteps(o),
-    !o.system.raw && h('p', { class: 'note' }, 'Raw socket belum aktif, jadi SYN scan, arp-scan, dan rekaman paket belum bisa dipakai. Tutup JagaNet, lalu jalankan ', h('code', {}, 'jaganet serve --raw'), '.'),
+    !o.system.raw && h('p', { class: 'note' }, 'Raw socket belum aktif, jadi SYN scan, arp-scan, dan rekaman paket belum bisa dipakai. Tutup RondaNet, lalu jalankan ', h('code', {}, 'rondanet serve --raw'), '.'),
     o.top.length > 0 && h('section', {}, h('h2', {}, 'Temuan teratas'), h('div', { class: 'tight' }, o.top.map((f) => finding(f, { onchange: ctx.reload }))),
       h('p', { class: 'small' }, h('a', { href: '#/findings' }, 'Lihat semua temuan'))),
     busy.length > 0 && h('section', { class: 'tight' }, h('h2', {}, 'Panel perangkat'), h('div', { class: 'rack' },

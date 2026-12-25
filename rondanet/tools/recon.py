@@ -55,7 +55,7 @@ def dnsrecon(c: Context) -> Command:
         "axfr": "Coba zone transfer di semua server NS",
         "brt": "Cari subdomain dari daftar kata"}[c["mode"]])
     if c["mode"] == "brt":
-        cmd.add("-D", DATA / "subdomains.txt", why="Daftar kata bawaan JagaNet")
+        cmd.add("-D", DATA / "subdomains.txt", why="Daftar kata bawaan RondaNet")
     if c["server"]:
         cmd.add("-n", c["server"], why="Server DNS yang ditanya")
     return cmd.add("-j", c.file("dns.json"), why="Hasil terstruktur")

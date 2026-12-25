@@ -1,6 +1,6 @@
 import { act, ago, api, copyButton, h, state, toast } from './util.js';
 
-const slot = (name) => `jaganet-target-${name}`;
+const slot = (name) => `rondanet-target-${name}`;
 let lastTarget = '';
 try { lastTarget = sessionStorage.getItem(slot('x')) || ''; } catch { /* penyimpanan dimatikan */ }
 
@@ -43,7 +43,7 @@ export function scheduleDialog(tool, params) {
     await api('schedules', { method: 'POST', body: { tool: tool.id, params, every_minutes: Number(every.value) } });
     box.close();
     toast('Jadwal dibuat. Tugas pertama segera berjalan.');
-  }) }, h('h2', {}, `Jadwalkan ${tool.name}`), h('p', { class: 'soft' }, 'Jadwal hanya berjalan selama JagaNet aktif. Izin target diperiksa ulang tiap kali.'),
+  }) }, h('h2', {}, `Jadwalkan ${tool.name}`), h('p', { class: 'soft' }, 'Jadwal hanya berjalan selama RondaNet aktif. Izin target diperiksa ulang tiap kali.'),
   h('div', { class: 'field' }, h('label', { for: 'every' }, 'Frekuensi'), every),
   h('div', { class: 'row' }, h('button', { class: 'primary' }, 'Buat jadwal'), h('button', { type: 'button', onclick: () => box.close() }, 'Batal'))));
   document.body.append(box);

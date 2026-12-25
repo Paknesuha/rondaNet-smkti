@@ -10,7 +10,7 @@ from ..toolspec import Command, Context, Param, ParamError, Tool
 from .common import WORDLISTS, builtin, pkg, target_param
 
 WORDLIST = Param("wordlist", "Daftar kata", "choice", "bawaan", choices=[
-    ("bawaan", "Bawaan JagaNet (ringkas)"), ("dirb", "dirb common.txt"),
+    ("bawaan", "Bawaan RondaNet (ringkas)"), ("dirb", "dirb common.txt"),
     ("seclists", "SecLists common.txt")], help="dirb dan SecLists harus terpasang lebih dulu.")
 URL = "URL lengkap, misalnya https://contoh.id/."
 
@@ -247,7 +247,7 @@ TOOLS = [
             "what": "Menyisipkan potongan SQL ke parameter, lalu melihat apakah respons berubah "
                     "sesuai logika SQL tersebut.",
             "read": ["“is vulnerable” diikuti Type dan Payload: itulah buktinya.",
-                     "Pengambilan isi basis data sengaja tidak disediakan di JagaNet."],
+                     "Pengambilan isi basis data sengaja tidak disediakan di RondaNet."],
             "try": "Pasang DVWA atau Juice Shop di mesin sendiri sebagai sasaran latihan.",
             "docs": "https://github.com/sqlmapproject/sqlmap/wiki/Usage",
         },

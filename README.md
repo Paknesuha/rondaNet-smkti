@@ -1,6 +1,6 @@
-# JagaNet
+# RondaNet
 
-Pusat kendali keamanan jaringan untuk Linux. JagaNet menjalankan tool asli yang juga dipakai di Kali
+Pusat kendali keamanan jaringan untuk Linux. RondaNet menjalankan tool asli yang juga dipakai di Kali
 Linux dari satu tampilan web, menjelaskan setiap bagian perintahnya, lalu mengubah hasilnya menjadi
 inventaris perangkat, daftar temuan, dan laporan.
 
@@ -15,7 +15,7 @@ Butuh Python 3.10 atau lebih baru. Jalankan tanpa `sudo`; skripnya meminta sendi
 ```
 
 ```bash
-~/.local/bin/jaganet serve --raw --open
+~/.local/bin/rondanet serve --raw --open
 ```
 
 Setelah terbuka: daftarkan jaringan di **Target**, lalu buka **Tool**, pilih **Nmap**, dan mulai dari
@@ -35,7 +35,7 @@ fail2ban tidak dipasang otomatis karena langsung menjalankan layanan yang bisa m
 bila memang diinginkan:
 
 ```bash
-jaganet install-tools --group layanan
+rondanet install-tools --group layanan
 ```
 
 ## Isi
@@ -55,12 +55,12 @@ berganti), koneksi aktif, kalkulator subnet, hash, pengubah format teks, dan pan
 
 ## Hak akses
 
-JagaNet tidak perlu berjalan sebagai root. `--raw` memakai `sudo` satu kali untuk memberi prosesnya
+RondaNet tidak perlu berjalan sebagai root. `--raw` memakai `sudo` satu kali untuk memberi prosesnya
 dua hak saja, `CAP_NET_RAW` dan `CAP_NET_ADMIN`, lalu kembali menjadi pengguna biasa. Hak itu
 diperlukan untuk SYN scan, UDP scan, tebakan OS, arp-scan, Masscan, rekaman paket, dan membaca
 firewall.
 
-chkrootkit dan fail2ban butuh root penuh. JagaNet menjalankannya lewat `sudo -n` bila tersedia tanpa
+chkrootkit dan fail2ban butuh root penuh. RondaNet menjalankannya lewat `sudo -n` bila tersedia tanpa
 kata sandi. Bila tidak, perintahnya ditampilkan untuk Anda jalankan sendiri.
 
 Agar Log login bisa membaca `/var/log/auth.log`, masukkan pengguna Anda ke grup `adm` lalu masuk ulang.
@@ -75,7 +75,7 @@ Agar Log login bisa membaca `/var/log/auth.log`, masukkan pengguna Anda ke grup 
 - Tool web dilarang mengikuti pengalihan ke host lain.
 - DoS, penebakan kata sandi, serangan Wi-Fi, dan pengambilan isi basis data sengaja tidak disediakan.
 
-Untuk memakai JagaNet di server jauh, gunakan terowongan SSH, lalu buka tautan dari `jaganet url`:
+Untuk memakai RondaNet di server jauh, gunakan terowongan SSH, lalu buka tautan dari `rondanet url`:
 
 ```bash
 ssh -L 8899:127.0.0.1:8899 pengguna@server
@@ -85,12 +85,12 @@ ssh -L 8899:127.0.0.1:8899 pengguna@server
 
 | Perintah | Guna |
 |---|---|
-| `jaganet doctor` | Periksa tool dan hak akses |
-| `jaganet url` | Tampilkan lagi tautan masuk |
-| `jaganet install-tools --tools nmap,tcpdump` | Pasang tool tertentu |
-| `jaganet install-tools --all --dry-run` | Lihat rencana tanpa memasang |
+| `rondanet doctor` | Periksa tool dan hak akses |
+| `rondanet url` | Tampilkan lagi tautan masuk |
+| `rondanet install-tools --tools nmap,tcpdump` | Pasang tool tertentu |
+| `rondanet install-tools --all --dry-run` | Lihat rencana tanpa memasang |
 
-Data tersimpan di `~/.local/share/jaganet`. Isinya sensitif: hasil pemindaian dan rekaman paket.
+Data tersimpan di `~/.local/share/rondanet`. Isinya sensitif: hasil pemindaian dan rekaman paket.
 
 ## Dukungan distro
 
@@ -110,8 +110,8 @@ ditemukan dilewati dan disebutkan di akhir pemasangan.
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]' && .venv/bin/pytest
 ```
 
-Tool baru cukup ditambahkan sebagai satu entri `Tool(...)` di `jaganet/tools/`. Formulir, penjelasan
+Tool baru cukup ditambahkan sebagai satu entri `Tool(...)` di `rondanet/tools/`. Formulir, penjelasan
 perintah, instaler, dan jadwalnya mengikuti dari sana. Bila hasilnya perlu dibaca menjadi temuan,
-tambahkan pembacanya di `jaganet/parsers.py`.
+tambahkan pembacanya di `rondanet/parsers.py`.
 
 Font Barlow dan IBM Plex Mono disertakan di bawah SIL Open Font License.

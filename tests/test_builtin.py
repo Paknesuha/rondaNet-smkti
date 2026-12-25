@@ -5,7 +5,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.x509.oid import NameOID
 
-from jaganet.builtin import arpwatch, authlog, hardening, headers, tlscheck
+from rondanet.builtin import arpwatch, authlog, hardening, headers, tlscheck
 
 NOW = datetime(2025, 3, 2, 12, 0, 0)
 
